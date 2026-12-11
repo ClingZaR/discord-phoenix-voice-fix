@@ -31,8 +31,9 @@ It does **not** modify Discord or any of its files.
    Joining a voice channel should now connect, and you will see lines like
    `[1] primed voice flow -> x.x.x.x:xxxxx`.
 
-Run it whenever you want voice. To launch automatically at login, put a
-shortcut to the exe in your Startup folder (`Win+R`, then `shell:startup`).
+Run it whenever you want voice. To start it automatically at logon with no
+admin prompt each time, double click **`install-autostart.bat`** once
+(`uninstall-autostart.bat` turns it back off).
 
 > Your antivirus may warn about `WinDivert64.sys`. That is expected for any
 > packet driver. It is the official signed WinDivert release, the same driver
