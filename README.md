@@ -1,4 +1,8 @@
-# Discord Voice Fix
+<p align="center">
+  <img src="assets/icon.png" width="104" alt="Discord Voice Fix">
+</p>
+
+<h1 align="center">Discord Voice Fix</h1>
 
 Restores Discord **voice** when your ISP blocks it on the newer Discord
 ("Phoenix") client. This is the *"no UDP reply after N attempts"* / stuck on
@@ -6,6 +10,10 @@ Restores Discord **voice** when your ISP blocks it on the newer Discord
 [drover](https://github.com/hdrover/discord-drover) tool no longer fixes.
 
 Text, login and servers are untouched. This targets the voice path only.
+
+<p align="center">
+  <img src="assets/how-it-works.png" width="840" alt="How it works">
+</p>
 
 ## Why the old fix broke
 
@@ -36,6 +44,10 @@ To remove it, double click **`Uninstall.bat`**.
 
 A log of what it does is written to
 `%LOCALAPPDATA%\DiscordVoiceFix\voicefix.log` if you ever need to check it.
+
+<p align="center">
+  <img src="assets/demo.gif" width="640" alt="How the fix lets voice through">
+</p>
 
 > Your antivirus may warn about `WinDivert64.sys`. That is expected for any
 > packet driver. It is the official signed WinDivert release, the same driver
