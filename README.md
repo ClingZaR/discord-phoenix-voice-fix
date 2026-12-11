@@ -22,18 +22,20 @@ it, which desynchronizes the ISP's filter so the real packet gets through.
 
 It does **not** modify Discord or any of its files.
 
-## Download and run (easiest, no Python needed)
+## Install (one click, no Python needed)
 
 1. Download the latest release zip and extract it (keep the files together).
-2. Double click **`DiscordVoiceFix.exe`**.
-3. Click **Yes** on the admin prompt (the packet driver needs it).
-4. A window opens and says **Active**. Leave it open and use Discord.
-   Joining a voice channel should now connect, and you will see lines like
-   `[1] primed voice flow -> x.x.x.x:xxxxx`.
+2. Double click **`Install.bat`** and click **Yes** on the admin prompt.
 
-Run it whenever you want voice. To start it automatically at logon with no
-admin prompt each time, double click **`install-autostart.bat`** once
-(`uninstall-autostart.bat` turns it back off).
+That is it. The fix is copied to a permanent location and runs **silently in
+the background**, starting automatically every time you log in. There is no
+window to keep open and nothing to run each time. Just use Discord; voice
+connects.
+
+To remove it, double click **`Uninstall.bat`**.
+
+A log of what it does is written to
+`%LOCALAPPDATA%\DiscordVoiceFix\voicefix.log` if you ever need to check it.
 
 > Your antivirus may warn about `WinDivert64.sys`. That is expected for any
 > packet driver. It is the official signed WinDivert release, the same driver

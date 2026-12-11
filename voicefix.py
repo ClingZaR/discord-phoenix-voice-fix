@@ -15,11 +15,28 @@ Everything else is reinjected unchanged.
 
 Run elevated. Keep the window open while using Discord. Ctrl+C to stop.
 """
-import os, socket, struct, sys, time
+import os, socket, struct, sys, time, datetime
 from windivert import WinDivert, basedir
 
 HERE = basedir()
 PACKET_BIN = os.path.join(HERE, "drover-packet.bin")
+LOG = os.path.join(HERE, "voicefix.log")
+
+
+def log(msg):
+    """Print if a console exists (source/dev run) and always append to a
+    logfile, so the windowless background build is still diagnosable."""
+    line = "%s %s" % (datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), msg)
+    try:
+        if sys.stdout is not None:
+            print(line, flush=True)
+    except Exception:
+        pass
+    try:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
 
 # only outbound UDP; skip common non-voice services to stay light
 FILTER = ("outbound and udp and ip and "
@@ -51,22 +68,26 @@ def build_udp(template, new_payload):
 
 
 def main():
-    print("Opening WinDivert... (needs admin)")
+    try:
+        open(LOG, "w").close()   # truncate previous log
+    except Exception:
+        pass
+    log("Opening WinDivert... (needs admin)")
     try:
         w = WinDivert(FILTER)
     except OSError as e:
-        print("FAILED to open WinDivert:", e)
-        print("Put WinDivert.dll + WinDivert64.sys in this folder and run as "
-              "Administrator.")
+        log("FAILED to open WinDivert: %s" % e)
+        log("Put WinDivert.dll + WinDivert64.sys next to the exe and run as "
+            "Administrator.")
         sys.exit(1)
 
     pkt_bin = None
     if os.path.exists(PACKET_BIN):
         pkt_bin = open(PACKET_BIN, "rb").read()
-        print(f"Loaded drover-packet.bin ({len(pkt_bin)} bytes).")
+        log("Loaded drover-packet.bin (%d bytes)." % len(pkt_bin))
     else:
-        print("No drover-packet.bin found (optional) - using junk packets only.")
-    print("Active. Keep this window open and use Discord normally. Ctrl+C to stop.\n")
+        log("No drover-packet.bin found (optional) - using junk packets only.")
+    log("Active. Running in the background; use Discord normally.")
 
     primed = 0
     try:
@@ -94,14 +115,14 @@ def main():
                 time.sleep(0.05)
                 w.send(data, addr)
                 primed += 1
-                print(f"[{primed}] primed voice flow -> {dst}:{dport}")
+                log("[%d] primed voice flow -> %s:%d" % (primed, dst, dport))
             else:
                 w.send(data, addr)
     except KeyboardInterrupt:
         pass
     finally:
         w.close()
-        print(f"\nStopped. Primed {primed} voice flow(s).")
+        log("Stopped. Primed %d voice flow(s)." % primed)
 
 
 if __name__ == "__main__":
